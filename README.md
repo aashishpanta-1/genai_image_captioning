@@ -1,39 +1,75 @@
 # GenAI Image Captioning
 
-This repository provides a simple Python application that generates descriptive captions for images using the BLIP (Bootstrapping Language‑Image Pre‑training) model from Hugging Face Transformers. The core functionality is wrapped in a small package under `src/` and exposed via a Gradio web UI.
+An AI-powered web application that generates descriptive captions for images using the **BLIP (Bootstrapping Language-Image Pre-training)** model. Built with **PyTorch**, **Hugging Face Transformers**, and **Gradio**.
 
-## Project Structure
-```
-/genaiimagecaptioning
-│   app.py               # Entry point: launches Gradio UI
-│   requirements.txt     # Exact dependency versions
-│   README.md            # This document
-└─ src/
-    │   __init__.py      # Package marker
-    │   model.py          # Loads BLIP model and defines ImageCaptionModel
-    │   engine.py         # Convenience wrapper for caption generation
-```
+---
 
-## Installation
+## Features
+* **Automated Captioning:** Uses a pre-trained BLIP model to analyze and describe image context.
+* **Modern Web UI:** Interactive interface built with Gradio 5.x.
+* **Environment Management:** Optimized for Windows using Conda for stable dependency handling.
+
+---
+
+## Getting Started
+
+### 1. Prerequisites
+* Miniconda or Anaconda installed.
+* Python 3.11 is recommended for stability with current AI libraries.
+
+### 2. Installation
+Clone the repository and set up the environment:
+
 ```bash
-# Create and activate a virtual environment
-python -m venv venv
-source venv/bin/activate   # On Windows use `venv\Scripts\activate`
+# Clone the project
+git clone [https://github.com/aashishpanta-1/genai_image_captioning.git](https://github.com/aashishpanta-1/genai_image_captioning.git)
+cd genai_image_captioning
+
+# Create Conda Environment
+conda create -n genai-caption python=3.11 -y
+conda activate genai-caption
 
 # Install dependencies
-pip install -r requirements.txt
-```
+conda install -c conda-forge pillow -y
+pip install torch torchvision transformers gradio
 
-## Usage
-```bash
+# Run the application
 python app.py
-```
-A browser window will open displaying the Gradio interface. Upload an image file (PNG, JPEG, etc.) and the model will return a generated caption.
+``` 
 
-## Implementation Details
-- **Model**: `Salesforce/blip-image-captioning-base` is loaded via `transformers.BlipProcessor` and `BlipForConditionalGeneration`. The model runs on CUDA if available, otherwise falls back to CPU.
-- **Image handling**: Images are loaded with Pillow and converted to RGB before processing.
-- **Web UI**: Gradio provides a lightweight front‑end; the uploaded file is temporarily stored in a `temp/` directory for processing.
+Once initialized, the local URL will be displayed in the terminal: `http://127.0.0.1:7860`
 
-## License
-This code is provided under the MIT License. The underlying BLIP model is subject to its own license terms as described on the Hugging Face model page.
+---
+
+## Technical Stack
+* **Model:** Salesforce/blip-image-captioning-base
+* **Framework:** PyTorch
+* **UI Library:** Gradio
+* **Package Manager:** Conda / pip
+
+---
+
+## Project Structure
+```plaintext
+genaiimagecaptioning/
+├── src/
+│   ├── engine.py     # Image processing and caption generation logic
+│   └── model.py      # Model architecture and weights initialization
+├── app.py            # Main application entry point and UI configuration
+├── requirements.txt  # List of Python dependencies
+└── .gitignore        # Files and directories excluded from version control
+
+
+---
+
+## Troubleshooting
+* **Security Patch:** If you encounter a `ValueError` regarding `torch.load`, ensure you have upgraded to `torch >= 2.6`.
+* **Conda Terms:** If package downloads are blocked, run `conda tos accept` to agree to the terms of service.
+* **Pathing:** Run the application from the root directory to ensure the `src` module is properly mapped to the Python path.
+* **Device Mapping:** If the application runs slowly, ensure your Conda environment has access to your GPU (if available) by installing the appropriate CUDA toolkit version of PyTorch.
+
+---
+
+## Author
+**Aashish Panta** Final Year BSc. CSIT Student  
+Patan Multiple Campus, Tribhuwan University
