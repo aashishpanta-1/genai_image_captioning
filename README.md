@@ -5,28 +5,37 @@ An AI-powered web application that generates descriptive captions for images usi
 ---
 
 ## Features
-* **Automated Captioning:** Uses a pre-trained BLIP model to analyze and describe image context.
-* **Modern Web UI:** Interactive interface built with Gradio 5.x.
-* **Environment Management:** Optimized for Windows using Conda for stable dependency handling.
+
+- **Automated Captioning:** Uses a pre-trained BLIP model to analyze and describe image context.
+- **Modern Web UI:** Interactive interface built with Gradio 5.x.
+- **Environment Management:** Optimized for Windows using Conda for stable dependency handling.
 
 ---
 
 ## Getting Started
 
 ### 1. Prerequisites
-* Miniconda or Anaconda installed.
-* Python 3.11 is recommended for stability with current AI libraries.
+
+- Miniconda or Anaconda installed
+- Python 3.11 recommended for compatibility with AI libraries
+
+---
 
 ### 2. Installation
+
 Clone the repository and set up the environment:
 
 ```bash
-# Clone the project
-git clone [https://github.com/aashishpanta-1/genai_image_captioning.git](https://github.com/aashishpanta-1/genai_image_captioning.git)
+# Clone the repository
+git clone https://github.com/aashishpanta-1/genai_image_captioning.git
+
+# Move into the project directory
 cd genai_image_captioning
 
-# Create Conda Environment
+# Create Conda environment
 conda create -n genai-caption python=3.11 -y
+
+# Activate environment
 conda activate genai-caption
 
 # Install dependencies
@@ -35,41 +44,114 @@ pip install torch torchvision transformers gradio
 
 # Run the application
 python app.py
-``` 
+```
 
-Once initialized, the local URL will be displayed in the terminal: `http://127.0.0.1:7860`
+After launching, open the local URL displayed in the terminal:
+
+```plaintext
+http://127.0.0.1:7860
+```
 
 ---
 
 ## Technical Stack
-* **Model:** Salesforce/blip-image-captioning-base
-* **Framework:** PyTorch
-* **UI Library:** Gradio
-* **Package Manager:** Conda / pip
+
+| Component | Technology |
+|---|---|
+| Model | Salesforce/blip-image-captioning-base |
+| Framework | PyTorch |
+| Transformers Library | Hugging Face Transformers |
+| UI Framework | Gradio |
+| Environment Management | Conda / pip |
 
 ---
 
 ## Project Structure
-```plaintext
-genaiimagecaptioning/
-├── src/
-│   ├── engine.py     # Image processing and caption generation logic
-│   └── model.py      # Model architecture and weights initialization
-├── app.py            # Main application entry point and UI configuration
-├── requirements.txt  # List of Python dependencies
-└── .gitignore        # Files and directories excluded from version control
 
+```plaintext
+genai_image_captioning/
+├── src/
+│   ├── engine.py        # Caption generation and image processing logic
+│   └── model.py         # Model loading and initialization
+├── app.py               # Main Gradio application
+├── requirements.txt     # Python dependencies
+└── .gitignore           # Ignored files and directories
+```
+
+---
+
+## How It Works
+
+1. User uploads an image through the Gradio interface.
+2. The BLIP model processes the image using a vision-language transformer architecture.
+3. The model generates a natural language caption describing the image.
+4. The generated caption is displayed instantly on the web interface.
 
 ---
 
 ## Troubleshooting
-* **Security Patch:** If you encounter a `ValueError` regarding `torch.load`, ensure you have upgraded to `torch >= 2.6`.
-* **Conda Terms:** If package downloads are blocked, run `conda tos accept` to agree to the terms of service.
-* **Pathing:** Run the application from the root directory to ensure the `src` module is properly mapped to the Python path.
-* **Device Mapping:** If the application runs slowly, ensure your Conda environment has access to your GPU (if available) by installing the appropriate CUDA toolkit version of PyTorch.
+
+### Torch Serialization Error
+
+If you encounter a `ValueError` related to `torch.load`, upgrade PyTorch:
+
+```bash
+pip install --upgrade torch
+```
+
+Ensure you are using **torch >= 2.6**.
+
+---
+
+### Conda Terms of Service
+
+If Conda blocks package downloads, run:
+
+```bash
+conda tos accept
+```
+
+---
+
+### Module Import Errors
+
+Always run the application from the project root directory:
+
+```bash
+python app.py
+```
+
+---
+
+### Slow Performance
+
+For better performance:
+- Install CUDA-enabled PyTorch if you have an NVIDIA GPU
+- Ensure GPU drivers are properly configured
+
+PyTorch installation guide:
+https://pytorch.org/get-started/locally/
+
+---
+
+## Future Improvements
+
+- Support for multiple caption styles
+- Beam search optimization for better captions
+- Image tagging integration
+- Deployment using Hugging Face Spaces or Docker
+- Fine-tuning on custom datasets
 
 ---
 
 ## Author
-**Aashish Panta** Final Year BSc. CSIT Student  
-Patan Multiple Campus, Tribhuwan University
+
+### Aashish Panta
+Final Year BSc. CSIT Student  
+Patan Multiple Campus, Tribhuvan University
+
+---
+
+## License
+
+This project is developed for educational and portfolio purposes.
